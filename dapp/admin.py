@@ -1,17 +1,17 @@
 from flask_admin import Admin, AdminIndexView, BaseView, expose
 from flask_admin.contrib.sqla import ModelView
 from flask_login import current_user, logout_user
-from flask import redirect, request
+from flask import redirect, request, flash
 from wtforms import FloatField
-
+from wtforms.validators import NumberRange
 from dapp import app, db, dao
-from dapp.models import NguoiDung, UserRole, DichVu, Thuoc, LichKham, HoaDon, PhieuDieuTri
-
+from dapp.models import NguoiDung, UserRole, DichVu, Thuoc, LichKham, HoaDon, PhieuDieuTri, ChiTietDonThuoc
+from datetime import datetime
 
 class MyAdminIndexView(AdminIndexView):
     @expose('/')
     def index(self):
-        return self.render('admin/index.html', stats=dao.stats_revenue_by_doctor())
+        return self.render('admin/index.html')
 
     def is_accessible(self) -> bool:
         return current_user.is_authenticated and current_user.vaiTro == UserRole.ADMIN
@@ -43,7 +43,15 @@ class ThuocView(AdminView):
     column_list = ['id', 'tenThuoc', 'donViTinh', 'donGia', 'soLuongTon', 'hanSuDung', 'active']
     form_columns = ['tenThuoc', 'donViTinh', 'donGia', 'soLuongTon', 'hanSuDung', 'active']
     form_overrides = {'donGia': FloatField}
-    column_searchable_list = ['tenThuoc']
+    form_args = {
+        'donGia': {
+            'validators': [NumberRange(min=0, message='Đơn giá không được là số âm!')]
+        },
+        'soLuongTon': {
+            'validators': [NumberRange(min=0, message='Số lượng tồn không được là số âm!')]
+        }
+    }
+    column_searchable_list = ['id', 'tenThuoc']
     column_filters = ['donGia', 'soLuongTon', 'active', 'hanSuDung']
     can_export = True
     export_types = ['xlsx']
@@ -57,10 +65,32 @@ class ThuocView(AdminView):
         'active': 'Còn sử dụng'
     }
 
+    def delete_model(self, model):
+        da_ke = ChiTietDonThuoc.query.filter_by(thuoc_id=model.id).first()
+        if da_ke:
+            flash(
+                f'Không thể xóa "{model.tenThuoc}" vì đã được kê trong đơn thuốc! Vui lòng bỏ tích "Còn sử dụng" để chuyển sang trạng thái Ngừng sử dụng.',
+                'warning')
+            return False
+
+        try:
+            self.session.delete(model)
+            self.session.commit()
+            return True
+        except Exception as ex:
+            self.session.rollback()
+            flash(f'Xóa thuốc thất bại: {str(ex)}', 'danger')
+            return False
+
 class DichVuView(AdminView):
     column_list = ['id', 'tenDichVu', 'donGia', 'moTa']
     form_columns = ['tenDichVu', 'donGia', 'moTa']
     form_overrides = {'donGia': FloatField}
+    form_args = {
+        'donGia': {
+            'validators': [NumberRange(min=0, message='Đơn giá dịch vụ không được là số âm!')]
+        }
+    }
     column_searchable_list = ['tenDichVu']
     column_filters = ['donGia']
     edit_modal = True
@@ -73,7 +103,7 @@ class DichVuView(AdminView):
 class StatsView(BaseAdminView):
     @expose('/')
     def index(self):
-        year = request.args.get('year', 2026)
+        year = request.args.get('year', datetime.now().year, type=int)
         month_stats = dao.stats_revenue_by_month(year=year)
         doctor_stats = dao.stats_revenue_by_doctor()
         return self.render('admin/stats.html',
@@ -83,8 +113,8 @@ class StatsView(BaseAdminView):
 
 class NguoiDungView(AdminView):
     column_exclude_list = ['matKhau']
-    column_searchable_list = ['ho', 'ten', 'soDienThoai', 'email', 'tenDangNhap']  # <--- Ô tìm kiếm nhanh
-    column_filters = ['vaiTro', 'ho', 'ten']  # <--- Bộ lọc theo vai trò (Admin/Bác sĩ/Nhân viên/Bệnh nhân)
+    column_searchable_list = ['ho', 'ten', 'soDienThoai', 'email', 'tenDangNhap']
+    column_filters = ['vaiTro', 'ho', 'ten']
     edit_modal = True
     column_labels = {
         'ho': 'Họ',

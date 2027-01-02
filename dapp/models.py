@@ -60,11 +60,11 @@ class DichVu(BaseModel):
 
 class Thuoc(BaseModel):
     tenThuoc = Column(String(100), nullable=False, unique=True)
-    donViTinh = Column(String(30), nullable=False)  # Viên, Vỉ, Hộp...
+    donViTinh = Column(String(30), nullable=False)
     donGia = Column(Float, nullable=False, default=0)
     soLuongTon = Column(Integer, nullable=False, default=0)
     hanSuDung = Column(DateTime, nullable=False)
-    active = Column(Boolean, default=True)  # True: Còn hạn/Đang dùng, False: Ngừng dùng
+    active = Column(Boolean, default=True)
 
     def __str__(self):
         return self.tenThuoc
@@ -76,7 +76,7 @@ class LichKham(BaseModel):
     ngayKham = Column(DateTime, nullable=False)
     khungGio = Column(String(30), nullable=False)
     lyDoKham = Column(Text)
-    trangThai = Column(String(30), default='Đã đặt')  # Đã đặt / Đã khám / Đã hủy
+    trangThai = Column(String(30), default='Đã đặt')
     bacSi_id = Column(Integer, ForeignKey(BacSi.id), nullable=False)
     benhNhan_id = Column(Integer, ForeignKey(NguoiDung.id), nullable=True)
 
@@ -129,7 +129,7 @@ class HoaDon(BaseModel):
     ngayThanhToan = Column(DateTime, default=datetime.now)
     tongTienDichVu = Column(Float, default=0)
     tongTienThuoc = Column(Float, default=0)
-    vat = Column(Float, default=0.1)  # VAT mặc định 10%
+    vat = Column(Float, default=0.1)
     tongThanhToan = Column(Float, default=0)
     phieuDieuTri_id = Column(Integer, ForeignKey(PhieuDieuTri.id), nullable=False, unique=True)
 

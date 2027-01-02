@@ -1,8 +1,3 @@
--- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
---
--- Host: localhost    Database: dentaldb
--- ------------------------------------------------------
--- Server version	8.0.46
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -15,9 +10,7 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
---
--- Table structure for table `bac_si`
---
+
 
 DROP TABLE IF EXISTS `bac_si`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -35,9 +28,7 @@ CREATE TABLE `bac_si` (
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `bac_si`
---
+
 
 LOCK TABLES `bac_si` WRITE;
 /*!40000 ALTER TABLE `bac_si` DISABLE KEYS */;
@@ -45,9 +36,7 @@ INSERT INTO `bac_si` VALUES ('Trần Minh Khoa',7,'CHINH_NHA','CCHN-001/BYT',1),
 /*!40000 ALTER TABLE `bac_si` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `chi_tiet_dieu_tri`
---
+
 
 DROP TABLE IF EXISTS `chi_tiet_dieu_tri`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -66,9 +55,7 @@ CREATE TABLE `chi_tiet_dieu_tri` (
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `chi_tiet_dieu_tri`
---
+
 
 LOCK TABLES `chi_tiet_dieu_tri` WRITE;
 /*!40000 ALTER TABLE `chi_tiet_dieu_tri` DISABLE KEYS */;
@@ -76,9 +63,7 @@ INSERT INTO `chi_tiet_dieu_tri` VALUES (1,3,350000,NULL,1),(2,1,100000,NULL,2),(
 /*!40000 ALTER TABLE `chi_tiet_dieu_tri` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `chi_tiet_don_thuoc`
---
+
 
 DROP TABLE IF EXISTS `chi_tiet_don_thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -97,9 +82,7 @@ CREATE TABLE `chi_tiet_don_thuoc` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `chi_tiet_don_thuoc`
---
+
 
 LOCK TABLES `chi_tiet_don_thuoc` WRITE;
 /*!40000 ALTER TABLE `chi_tiet_don_thuoc` DISABLE KEYS */;
@@ -107,9 +90,7 @@ INSERT INTO `chi_tiet_don_thuoc` VALUES (1,1,1,'',1),(2,4,2,'Súc miệng 2 lầ
 /*!40000 ALTER TABLE `chi_tiet_don_thuoc` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `dich_vu`
---
+
 
 DROP TABLE IF EXISTS `dich_vu`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -124,9 +105,7 @@ CREATE TABLE `dich_vu` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `dich_vu`
---
+
 
 LOCK TABLES `dich_vu` WRITE;
 /*!40000 ALTER TABLE `dich_vu` DISABLE KEYS */;
@@ -134,9 +113,7 @@ INSERT INTO `dich_vu` VALUES ('Khám & tư vấn tổng quát',100000,NULL,1),('
 /*!40000 ALTER TABLE `dich_vu` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `don_thuoc`
---
+
 
 DROP TABLE IF EXISTS `don_thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -152,9 +129,7 @@ CREATE TABLE `don_thuoc` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `don_thuoc`
---
+
 
 LOCK TABLES `don_thuoc` WRITE;
 /*!40000 ALTER TABLE `don_thuoc` DISABLE KEYS */;
@@ -162,9 +137,7 @@ INSERT INTO `don_thuoc` VALUES ('2026-12-25 15:25:10',NULL,1,1),('2026-12-27 02:
 /*!40000 ALTER TABLE `don_thuoc` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `hoa_don`
---
+
 
 DROP TABLE IF EXISTS `hoa_don`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -183,9 +156,7 @@ CREATE TABLE `hoa_don` (
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `hoa_don`
---
+
 
 LOCK TABLES `hoa_don` WRITE;
 /*!40000 ALTER TABLE `hoa_don` DISABLE KEYS */;
@@ -193,9 +164,7 @@ INSERT INTO `hoa_don` VALUES ('2026-12-25 15:25:10',350000,5000,0.1,390500,1,1),
 /*!40000 ALTER TABLE `hoa_don` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `lich_kham`
---
+
 
 DROP TABLE IF EXISTS `lich_kham`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -218,9 +187,7 @@ CREATE TABLE `lich_kham` (
 ) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `lich_kham`
---
+
 
 LOCK TABLES `lich_kham` WRITE;
 /*!40000 ALTER TABLE `lich_kham` DISABLE KEYS */;
@@ -228,9 +195,7 @@ INSERT INTO `lich_kham` VALUES ('ádfasdf','234234234wf','2026-12-25 00:00:00','
 /*!40000 ALTER TABLE `lich_kham` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `nguoi_dung`
---
+
 
 DROP TABLE IF EXISTS `nguoi_dung`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -251,9 +216,7 @@ CREATE TABLE `nguoi_dung` (
 ) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `nguoi_dung`
---
+
 
 LOCK TABLES `nguoi_dung` WRITE;
 /*!40000 ALTER TABLE `nguoi_dung` DISABLE KEYS */;
@@ -261,9 +224,7 @@ INSERT INTO `nguoi_dung` VALUES (7,'Trần','Minh Khoa','0900000002','bacsi@pac.
 /*!40000 ALTER TABLE `nguoi_dung` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `phieu_dieu_tri`
---
+
 
 DROP TABLE IF EXISTS `phieu_dieu_tri`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -286,9 +247,7 @@ CREATE TABLE `phieu_dieu_tri` (
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `phieu_dieu_tri`
---
+
 
 LOCK TABLES `phieu_dieu_tri` WRITE;
 /*!40000 ALTER TABLE `phieu_dieu_tri` DISABLE KEYS */;
@@ -296,9 +255,7 @@ INSERT INTO `phieu_dieu_tri` VALUES ('2026-12-25 15:25:10','bc','',2,1,17,1),('2
 /*!40000 ALTER TABLE `phieu_dieu_tri` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `thuoc`
---
+
 
 DROP TABLE IF EXISTS `thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -316,9 +273,7 @@ CREATE TABLE `thuoc` (
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `thuoc`
---
+
 
 LOCK TABLES `thuoc` WRITE;
 /*!40000 ALTER TABLE `thuoc` DISABLE KEYS */;
@@ -335,4 +290,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-28 22:59:13
+
