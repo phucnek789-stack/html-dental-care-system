@@ -1,3 +1,8 @@
+-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
+--
+-- Host: localhost    Database: dentaldb
+-- ------------------------------------------------------
+-- Server version	8.0.46
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -10,7 +15,9 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-
+--
+-- Table structure for table `bac_si`
+--
 
 DROP TABLE IF EXISTS `bac_si`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -28,7 +35,9 @@ CREATE TABLE `bac_si` (
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `bac_si`
+--
 
 LOCK TABLES `bac_si` WRITE;
 /*!40000 ALTER TABLE `bac_si` DISABLE KEYS */;
@@ -36,7 +45,9 @@ INSERT INTO `bac_si` VALUES ('Trần Minh Khoa',7,'CHINH_NHA','CCHN-001/BYT',1),
 /*!40000 ALTER TABLE `bac_si` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `chi_tiet_dieu_tri`
+--
 
 DROP TABLE IF EXISTS `chi_tiet_dieu_tri`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -52,18 +63,22 @@ CREATE TABLE `chi_tiet_dieu_tri` (
   KEY `dichVu_id` (`dichVu_id`),
   CONSTRAINT `chi_tiet_dieu_tri_ibfk_1` FOREIGN KEY (`phieuDieuTri_id`) REFERENCES `phieu_dieu_tri` (`id`),
   CONSTRAINT `chi_tiet_dieu_tri_ibfk_2` FOREIGN KEY (`dichVu_id`) REFERENCES `dich_vu` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `chi_tiet_dieu_tri`
+--
 
 LOCK TABLES `chi_tiet_dieu_tri` WRITE;
 /*!40000 ALTER TABLE `chi_tiet_dieu_tri` DISABLE KEYS */;
-INSERT INTO `chi_tiet_dieu_tri` VALUES (1,3,350000,NULL,1),(2,1,100000,NULL,2),(2,2,250000,NULL,3),(3,1,100000,NULL,4),(3,2,250000,NULL,5),(4,5,2000000,NULL,6),(5,4,1500000,NULL,7),(6,2,250000,NULL,8),(7,4,1500000,NULL,9),(8,2,250000,NULL,10);
+INSERT INTO `chi_tiet_dieu_tri` VALUES (1,3,350000,NULL,1),(2,1,100000,NULL,2),(2,2,250000,NULL,3),(3,1,100000,NULL,4),(3,2,250000,NULL,5),(4,5,2000000,NULL,6),(5,4,1500000,NULL,7),(6,2,250000,NULL,8),(7,4,1500000,NULL,9),(8,2,250000,NULL,10),(9,1,100000,NULL,11),(9,4,1500000,NULL,12),(10,1,100000,NULL,13),(11,4,1500000,NULL,14);
 /*!40000 ALTER TABLE `chi_tiet_dieu_tri` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `chi_tiet_don_thuoc`
+--
 
 DROP TABLE IF EXISTS `chi_tiet_don_thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -79,18 +94,22 @@ CREATE TABLE `chi_tiet_don_thuoc` (
   KEY `thuoc_id` (`thuoc_id`),
   CONSTRAINT `chi_tiet_don_thuoc_ibfk_1` FOREIGN KEY (`donThuoc_id`) REFERENCES `don_thuoc` (`id`),
   CONSTRAINT `chi_tiet_don_thuoc_ibfk_2` FOREIGN KEY (`thuoc_id`) REFERENCES `thuoc` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `chi_tiet_don_thuoc`
+--
 
 LOCK TABLES `chi_tiet_don_thuoc` WRITE;
 /*!40000 ALTER TABLE `chi_tiet_don_thuoc` DISABLE KEYS */;
-INSERT INTO `chi_tiet_don_thuoc` VALUES (1,1,1,'',1),(2,4,2,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng & tối)',2),(3,4,1,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng và tối), mỗi lần 30 giây',3),(4,1,10,'Uống 2 viên/ngày (sáng 1, tối 1) sau ăn trong 5 ngày',4),(5,4,1,'Súc miệng 2 lần/ngày (sáng và tối) trong 7 ngày',5);
+INSERT INTO `chi_tiet_don_thuoc` VALUES (1,1,1,'',1),(2,4,2,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng & tối)',2),(3,4,1,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng và tối), mỗi lần 30 giây',3),(4,1,10,'Uống 2 viên/ngày (sáng 1, tối 1) sau ăn trong 5 ngày',4),(5,4,1,'Súc miệng 2 lần/ngày (sáng và tối) trong 7 ngày',5),(6,4,1,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng & tối)',6),(7,7,5,'Uống 2 viên/ngày (sáng 1, tối 1) sau khi ăn',7),(8,4,2,'Súc miệng 2 lần/ngày sau khi đánh răng (sáng và tối), mỗi lần 30 giây',8);
 /*!40000 ALTER TABLE `chi_tiet_don_thuoc` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `dich_vu`
+--
 
 DROP TABLE IF EXISTS `dich_vu`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -105,7 +124,9 @@ CREATE TABLE `dich_vu` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `dich_vu`
+--
 
 LOCK TABLES `dich_vu` WRITE;
 /*!40000 ALTER TABLE `dich_vu` DISABLE KEYS */;
@@ -113,7 +134,9 @@ INSERT INTO `dich_vu` VALUES ('Khám & tư vấn tổng quát',100000,NULL,1),('
 /*!40000 ALTER TABLE `dich_vu` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `don_thuoc`
+--
 
 DROP TABLE IF EXISTS `don_thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -126,18 +149,22 @@ CREATE TABLE `don_thuoc` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `phieuDieuTri_id` (`phieuDieuTri_id`),
   CONSTRAINT `don_thuoc_ibfk_1` FOREIGN KEY (`phieuDieuTri_id`) REFERENCES `phieu_dieu_tri` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `don_thuoc`
+--
 
 LOCK TABLES `don_thuoc` WRITE;
 /*!40000 ALTER TABLE `don_thuoc` DISABLE KEYS */;
-INSERT INTO `don_thuoc` VALUES ('2026-12-25 15:25:10',NULL,1,1),('2026-12-27 02:25:48',NULL,2,2),('2026-12-28 17:41:00',NULL,4,3),('2026-12-28 17:46:22',NULL,7,4),('2026-12-28 22:55:39',NULL,8,5);
+INSERT INTO `don_thuoc` VALUES ('2026-12-25 15:25:10',NULL,1,1),('2026-12-27 02:25:48',NULL,2,2),('2026-12-28 17:41:00',NULL,4,3),('2026-12-28 17:46:22',NULL,7,4),('2026-12-28 22:55:39',NULL,8,5),('2026-12-29 15:47:05',NULL,9,6),('2027-01-02 15:58:41',NULL,10,7),('2027-01-02 21:00:19',NULL,11,8);
 /*!40000 ALTER TABLE `don_thuoc` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `hoa_don`
+--
 
 DROP TABLE IF EXISTS `hoa_don`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -153,18 +180,22 @@ CREATE TABLE `hoa_don` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `phieuDieuTri_id` (`phieuDieuTri_id`),
   CONSTRAINT `hoa_don_ibfk_1` FOREIGN KEY (`phieuDieuTri_id`) REFERENCES `phieu_dieu_tri` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `hoa_don`
+--
 
 LOCK TABLES `hoa_don` WRITE;
 /*!40000 ALTER TABLE `hoa_don` DISABLE KEYS */;
-INSERT INTO `hoa_don` VALUES ('2026-12-25 15:25:10',350000,5000,0.1,390500,1,1),('2026-12-27 02:25:48',350000,130000,0.1,528000,2,2),('2026-12-28 17:39:27',350000,0,0.1,385000,3,3),('2026-12-28 17:41:00',2000000,65000,0.1,2271500,4,4),('2026-12-28 17:42:59',1500000,0,0.1,1650000,5,5),('2026-12-28 17:44:22',250000,0,0.1,275000,6,6),('2026-12-28 17:46:22',1500000,50000,0.1,1705000,7,7),('2026-12-28 22:55:39',250000,65000,0.1,346500,8,8);
+INSERT INTO `hoa_don` VALUES ('2026-12-25 15:25:10',350000,5000,0.1,390500,1,1),('2026-12-27 02:25:48',350000,130000,0.1,528000,2,2),('2026-12-28 17:39:27',350000,0,0.1,385000,3,3),('2026-12-28 17:41:00',2000000,65000,0.1,2271500,4,4),('2026-12-28 17:42:59',1500000,0,0.1,1650000,5,5),('2026-12-28 17:44:22',250000,0,0.1,275000,6,6),('2026-12-28 17:46:22',1500000,50000,0.1,1705000,7,7),('2026-12-28 22:55:39',250000,65000,0.1,346500,8,8),('2026-12-29 15:47:05',1600000,65000,0.1,1831500,9,9),('2027-01-02 21:00:19',1500000,130000,0.1,1793000,11,11);
 /*!40000 ALTER TABLE `hoa_don` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `lich_kham`
+--
 
 DROP TABLE IF EXISTS `lich_kham`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -184,18 +215,22 @@ CREATE TABLE `lich_kham` (
   KEY `benhNhan_id` (`benhNhan_id`),
   CONSTRAINT `lich_kham_ibfk_1` FOREIGN KEY (`bacSi_id`) REFERENCES `bac_si` (`id`),
   CONSTRAINT `lich_kham_ibfk_2` FOREIGN KEY (`benhNhan_id`) REFERENCES `nguoi_dung` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `lich_kham`
+--
 
 LOCK TABLES `lich_kham` WRITE;
 /*!40000 ALTER TABLE `lich_kham` DISABLE KEYS */;
-INSERT INTO `lich_kham` VALUES ('ádfasdf','234234234wf','2026-12-25 00:00:00','10:00 - 11:00','','Đã tiếp nhận',1,14,1),('abc','234234234','2026-12-25 00:00:00','09:00 - 10:00','','Đã khám',1,17,2),('Ngô Bá Khá','0624864252','2026-12-27 00:00:00','09:00 - 10:00','đau răng','Đã khám',3,15,3),('Bùi Xuân Huấn','0857376931','2026-12-27 00:00:00','08:00 - 09:00','đau hàm','Đã tiếp nhận',1,16,4),('Nguyễn Võ Cao Cường','0896497743','2026-12-27 00:00:00','08:00 - 09:00','đau hàm','Đã khám',3,12,5),('Trần Thị Lan Anh','0912345678','2026-12-29 00:00:00','08:00 - 09:00','Răng bị ố vàng do uống cà phê, muốn tư vấn tẩy trắng răng Plasma.','Đã khám',2,20,6),('Nguyễn Minh Tuấn','0901234567','2026-12-30 00:00:00','15:00 - 16:00','Đánh răng hay bị chảy máu chân răng, muốn khám tổng quát và cạo vôi răng.','Đã khám',1,19,7),('Lê Hoàng Nam','0987654321','2026-12-31 00:00:00','09:00 - 10:00','Đau nhức và sưng nướu vùng răng khôn hàm dưới bên phải.','Đã khám',2,21,8),('Nguyễn Duy Hùng Thiên','0537273792','2026-12-29 00:00:00','09:00 - 10:00','Kiểm tra sức khỏe răng miệng định kỳ.','Đã khám',3,22,9),('Nguyễn Duy Hùng Thiên','0537273792','2027-01-05 00:00:00','08:00 - 09:00','Tái khám định kỳ và cạo vôi răng, đánh bóng hai hàm.','Đã đặt',3,22,10),('Lê Hoàng Nam','0987654321','2027-01-08 00:00:00','14:00 - 15:00','Tái khám cắt chỉ và kiểm tra vết thương sau tiểu phẫu nhổ răng khôn hàm dưới.','Đã hủy',1,21,11),('Lê Hoàng Nam','0987654321','2027-01-08 00:00:00','08:00 - 09:00','Tái khám cắt chỉ và kiểm tra vết thương sau tiểu phẫu nhổ răng khôn hàm dưới.','Đã đặt',2,21,12),('Nguyễn Võ Cao Cường','0896497743','2027-01-01 00:00:00','10:00 - 11:00','tái khám','Đã hủy',1,12,13),('Nguyễn Phương Linh','0945112233','2027-01-10 00:00:00','09:00 - 10:00','Đau nhức răng hàm trên bên trái khi ăn đồ nóng lạnh, nghi bị sâu răng.','Đã đặt',1,23,14),('Nguyễn Phương Linh','0945112233','2027-01-11 00:00:00','09:00 - 10:00','Tái khám','Đã đặt',2,23,15),('Lê Văn A','0900000004','2026-12-29 00:00:00','10:00 - 11:00','Có nhiều mảng bám vôi răng và hơi thở có mùi, cần làm sạch răng miệng.','Đã khám',3,9,16);
+INSERT INTO `lich_kham` VALUES ('ádfasdf','234234234wf','2026-12-25 00:00:00','10:00 - 11:00','','Đã tiếp nhận',1,14,1),('abc','234234234','2026-12-25 00:00:00','09:00 - 10:00','','Đã khám',1,17,2),('Ngô Bá Khá','0624864252','2026-12-27 00:00:00','09:00 - 10:00','đau răng','Đã khám',3,15,3),('Bùi Xuân Huấn','0857376931','2026-12-27 00:00:00','08:00 - 09:00','đau hàm','Đã khám',1,16,4),('Nguyễn Võ Cao Cường','0896497743','2026-12-27 00:00:00','08:00 - 09:00','đau hàm','Đã khám',3,12,5),('Trần Thị Lan Anh','0912345678','2026-12-29 00:00:00','08:00 - 09:00','Răng bị ố vàng do uống cà phê, muốn tư vấn tẩy trắng răng Plasma.','Đã khám',2,20,6),('Nguyễn Minh Tuấn','0901234567','2026-12-30 00:00:00','15:00 - 16:00','Đánh răng hay bị chảy máu chân răng, muốn khám tổng quát và cạo vôi răng.','Đã khám',1,19,7),('Lê Hoàng Nam','0987654321','2026-12-31 00:00:00','09:00 - 10:00','Đau nhức và sưng nướu vùng răng khôn hàm dưới bên phải.','Đã khám',2,21,8),('Nguyễn Duy Hùng Thiên','0537273792','2026-12-29 00:00:00','09:00 - 10:00','Kiểm tra sức khỏe răng miệng định kỳ.','Đã khám',3,22,9),('Nguyễn Duy Hùng Thiên','0537273792','2027-01-05 00:00:00','08:00 - 09:00','Tái khám định kỳ và cạo vôi răng, đánh bóng hai hàm.','Đã đặt',3,22,10),('Lê Hoàng Nam','0987654321','2027-01-08 00:00:00','14:00 - 15:00','Tái khám cắt chỉ và kiểm tra vết thương sau tiểu phẫu nhổ răng khôn hàm dưới.','Đã hủy',1,21,11),('Lê Hoàng Nam','0987654321','2027-01-08 00:00:00','08:00 - 09:00','Tái khám cắt chỉ và kiểm tra vết thương sau tiểu phẫu nhổ răng khôn hàm dưới.','Đã đặt',2,21,12),('Nguyễn Võ Cao Cường','0896497743','2027-01-01 00:00:00','10:00 - 11:00','tái khám','Đã hủy',1,12,13),('Nguyễn Phương Linh','0945112233','2027-01-10 00:00:00','09:00 - 10:00','Đau nhức răng hàm trên bên trái khi ăn đồ nóng lạnh, nghi bị sâu răng.','Đã đặt',1,23,14),('Nguyễn Phương Linh','0945112233','2027-01-11 00:00:00','09:00 - 10:00','Tái khám','Đã đặt',2,23,15),('Lê Văn A','0900000004','2026-12-29 00:00:00','10:00 - 11:00','Có nhiều mảng bám vôi răng và hơi thở có mùi, cần làm sạch răng miệng.','Đã khám',3,9,16),('Nguyễn Phương Linh','0945112233','2027-01-03 00:00:00','08:00 - 09:00','22222wwww','Đã khám',1,23,17),('Lê Hoàng Nam','0987654321','2027-01-03 00:00:00','09:00 - 10:00','đau đâu','Đã khám',1,21,18);
 /*!40000 ALTER TABLE `lich_kham` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `nguoi_dung`
+--
 
 DROP TABLE IF EXISTS `nguoi_dung`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -216,7 +251,9 @@ CREATE TABLE `nguoi_dung` (
 ) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `nguoi_dung`
+--
 
 LOCK TABLES `nguoi_dung` WRITE;
 /*!40000 ALTER TABLE `nguoi_dung` DISABLE KEYS */;
@@ -224,7 +261,9 @@ INSERT INTO `nguoi_dung` VALUES (7,'Trần','Minh Khoa','0900000002','bacsi@pac.
 /*!40000 ALTER TABLE `nguoi_dung` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `phieu_dieu_tri`
+--
 
 DROP TABLE IF EXISTS `phieu_dieu_tri`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -244,18 +283,22 @@ CREATE TABLE `phieu_dieu_tri` (
   CONSTRAINT `phieu_dieu_tri_ibfk_1` FOREIGN KEY (`lichKham_id`) REFERENCES `lich_kham` (`id`),
   CONSTRAINT `phieu_dieu_tri_ibfk_2` FOREIGN KEY (`bacSi_id`) REFERENCES `bac_si` (`id`),
   CONSTRAINT `phieu_dieu_tri_ibfk_3` FOREIGN KEY (`benhNhan_id`) REFERENCES `nguoi_dung` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `phieu_dieu_tri`
+--
 
 LOCK TABLES `phieu_dieu_tri` WRITE;
 /*!40000 ALTER TABLE `phieu_dieu_tri` DISABLE KEYS */;
-INSERT INTO `phieu_dieu_tri` VALUES ('2026-12-25 15:25:10','bc','',2,1,17,1),('2026-12-27 02:25:48','bị sâu răng','cho thuốc',3,3,15,2),('2026-12-28 17:39:27','Viêm nướu nhẹ, có mảng bám cao răng mức độ ít','Khám tổng quát, cạo vôi răng và đánh bóng hai hàm; hướng dẫn vệ sinh răng miệng đúng cách',7,1,19,3),('2026-12-28 17:41:00','Răng nhiễm màu ngoại sinh nhẹ, mong muốn cải thiện thẩm mỹ','Thực hiện tẩy trắng răng bằng công nghệ Plasma tại phòng khám; dặn dò kiêng thực phẩm sẫm màu trong 48 giờ',6,2,20,4),('2026-12-28 17:42:59','Mọc răng khôn','nhổ răng khôn',5,3,12,5),('2026-12-28 17:44:21','Khám sức khỏe răng miệng định kỳ, men răng tốt','Tư vấn chăm sóc răng miệng định kỳ 6 tháng/lần',9,3,22,6),('2026-12-28 17:46:22','Răng khôn hàm dưới mọc lệch, sưng đau nướu vùng răng số 8','Gây tê cục bộ, tiểu phẫu nhổ răng khôn, khâu cầm máu và kê đơn thuốc kháng sinh, giảm đau',8,2,21,7),('2026-12-28 22:55:39','Mảng bám vôi răng trung bình, hôi miệng nhẹ do viêm nướu','Cạo vôi răng, đánh bóng hai hàm kết hợp dùng nước súc miệng sát khuẩn',16,3,9,8);
+INSERT INTO `phieu_dieu_tri` VALUES ('2026-12-25 15:25:10','bc','',2,1,17,1),('2026-12-27 02:25:48','bị sâu răng','cho thuốc',3,3,15,2),('2026-12-28 17:39:27','Viêm nướu nhẹ, có mảng bám cao răng mức độ ít','Khám tổng quát, cạo vôi răng và đánh bóng hai hàm; hướng dẫn vệ sinh răng miệng đúng cách',7,1,19,3),('2026-12-28 17:41:00','Răng nhiễm màu ngoại sinh nhẹ, mong muốn cải thiện thẩm mỹ','Thực hiện tẩy trắng răng bằng công nghệ Plasma tại phòng khám; dặn dò kiêng thực phẩm sẫm màu trong 48 giờ',6,2,20,4),('2026-12-28 17:42:59','Mọc răng khôn','nhổ răng khôn',5,3,12,5),('2026-12-28 17:44:21','Khám sức khỏe răng miệng định kỳ, men răng tốt','Tư vấn chăm sóc răng miệng định kỳ 6 tháng/lần',9,3,22,6),('2026-12-28 17:46:22','Răng khôn hàm dưới mọc lệch, sưng đau nướu vùng răng số 8','Gây tê cục bộ, tiểu phẫu nhổ răng khôn, khâu cầm máu và kê đơn thuốc kháng sinh, giảm đau',8,2,21,7),('2026-12-28 22:55:39','Mảng bám vôi răng trung bình, hôi miệng nhẹ do viêm nướu','Cạo vôi răng, đánh bóng hai hàm kết hợp dùng nước súc miệng sát khuẩn',16,3,9,8),('2026-12-29 15:47:05','Mọc răng số 8','Nhổ răng khôn',4,1,16,9),('2027-01-02 15:58:41','shfsh','',17,1,23,10),('2027-01-02 21:00:19','bị đau răng','ddddddd',18,1,21,11);
 /*!40000 ALTER TABLE `phieu_dieu_tri` ENABLE KEYS */;
 UNLOCK TABLES;
 
-
+--
+-- Table structure for table `thuoc`
+--
 
 DROP TABLE IF EXISTS `thuoc`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -270,14 +313,16 @@ CREATE TABLE `thuoc` (
   `id` int NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`id`),
   UNIQUE KEY `tenThuoc` (`tenThuoc`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
-
+--
+-- Dumping data for table `thuoc`
+--
 
 LOCK TABLES `thuoc` WRITE;
 /*!40000 ALTER TABLE `thuoc` DISABLE KEYS */;
-INSERT INTO `thuoc` VALUES ('Amoxicillin 500mg','Viên',5000,100,'2027-12-31 00:00:00',1,1),('Paracetamol 500mg','Viên',3000,200,'2027-12-31 00:00:00',1,2),('Ibuprofen 400mg','Viên',4000,150,'2027-06-30 00:00:00',1,3),('Nước súc miệng Chlorhexidine','Chai',65000,50,'2027-10-15 00:00:00',1,4),('Gel bôi nhiệt miệng Kamistad','Tuýp',45000,100,'2026-12-23 09:44:00',1,5),('Gel bôi nhiệt miệng Kamistad-Gel N','Tuýp',55000,15,'2026-08-15 00:00:00',0,6),('Spiramycin 750.000 UI','Viên',6000,30,'2025-11-20 00:00:00',0,7);
+INSERT INTO `thuoc` VALUES ('Amoxicillin 500mg','Viên',5000,100,'2027-12-31 00:00:00',1,1),('Paracetamol 500mg','Viên',3000,200,'2027-12-31 00:00:00',1,2),('Ibuprofen 400mg','Viên',4000,150,'2027-06-30 00:00:00',1,3),('Nước súc miệng Chlorhexidine','Chai',65000,50,'2027-10-15 00:00:00',1,4),('Gel bôi nhiệt miệng Kamistad','Tuýp',45000,100,'2026-12-23 09:44:00',0,5),('Gel bôi nhiệt miệng Kamistad-Gel N','Tuýp',55000,15,'2026-08-15 00:00:00',0,6),('Spiramycin 750.000 UI','Viên',6000,30,'2028-06-30 00:00:00',1,7);
 /*!40000 ALTER TABLE `thuoc` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -290,4 +335,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-
+-- Dump completed on 2027-01-03  0:05:35
